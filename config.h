@@ -94,9 +94,12 @@ const int ntagrules = LEN(tagrules);
  * Outbound, `hml send` mails a message for gateway (the user's bus
  * address) on to the outside party it answers, From the account. The
  * crossings live in <mailroot>/.hroutes; never delete it. Whoever
- * matches a route drives an agent, so keep its from: term tight. */
+ * matches a route drives an agent, so keep its from: term tight - or,
+ * when strangers are the point, route to a sealed agent (hai.conf
+ * [agent NAME] prompt/tools/approve). The third field is the From name
+ * the outside sees on that agent's mail; NULL = the bus address. */
 const Route routes[] = {
-    {"to:costa+hai@codechem.com and (from:costa@codechem.com or from:kosta.mihajlov@gmail.com or from:costa.halicea@gmail.com)", "main@hai"},
+    {"to:costa+hai@codechem.com and (from:costa@codechem.com or from:kosta.mihajlov@gmail.com or from:costa.halicea@gmail.com)", "main@hai", NULL},
 };
 const int nroutes = LEN(routes);
 const char *gateway = "user@hai";

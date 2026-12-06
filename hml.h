@@ -57,6 +57,8 @@ typedef struct {
     const char *query; /* selects mail from outside among what `hml new`
                           indexes; keep a from: term in it */
     const char *local; /* the bus address it is delivered to */
+    const char *name;  /* the From name the outside sees on what local
+                          sends through an account; NULL = local itself */
 } Route;
 
 /* config.h */
@@ -215,6 +217,9 @@ void gateway_inbound(sqlite3 *db); /* after the rules, before COMMIT */
 int gateway_outbound(const char *msg, size_t n, char *err, size_t errlen);
 int gateway_log_add(const char *mid, const char *local, const char *remote, const char *account, const char *intent);
 char *gateway_message_id(const char *v); /* the id inside <...>, malloc'd */
+/* the display name a bus address goes out under: its route's name, or
+ * the address itself */
+const char *gateway_name(const char *local);
 
 /* query.c - notmuch-style query -> SQL; "hml search", "hml count",
  * "hml tags" */

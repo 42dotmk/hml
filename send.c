@@ -474,7 +474,7 @@ int send_main(int argc, char **argv) {
     }
     if (a && from && is_local_address(from) && fromblk.end) {
         append_string(&wire, "From: \"");
-        append_string(&wire, from);
+        append_string(&wire, gateway_name(from));
         append_string(&wire, "\" <");
         append_string(&wire, a->user);
         append_string(&wire, ">\n");

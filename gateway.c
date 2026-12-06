@@ -154,6 +154,15 @@ char *gateway_message_id(const char *v) {
     return strdup(v);
 }
 
+const char *gateway_name(const char *local) {
+    int i;
+
+    for (i = 0; i < nroutes; i++)
+        if (routes[i].name && *routes[i].name && !strcasecmp(routes[i].local, local))
+            return routes[i].name;
+    return local;
+}
+
 /* every <...> of v, in order */
 static void collect_message_ids(const char *v, char ***out) {
     const char *lt, *gt;
@@ -532,7 +541,7 @@ int gateway_outbound(const char *msg, size_t n, char *err, size_t errlen) {
     /* the same message: From the account in the bus address's name, To
      * the outside party, the bus's own headers left behind */
     append_bytes(&wire, "From: \"", 7);
-    append_bytes(&wire, local, strlen(local));
+    append_bytes(&wire, gateway_name(local), strlen(gateway_name(local)));
     append_bytes(&wire, "\" <", 3);
     append_bytes(&wire, a->user, strlen(a->user));
     append_bytes(&wire, ">\nTo: ", 6);
